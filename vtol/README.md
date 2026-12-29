@@ -8,7 +8,7 @@ A 1.0 m, fully 3D printed drone that hovers as a quadcopter and unfolds its wing
 
 | | Slider crank | Direct crank |
 |---|---|---|
-| Take-off mass, 6S 2800 mAh | 1.93 kg | 1.88 kg |
+| Take-off mass, 6S 2800 mAh | 1.91 kg | 1.86 kg |
 | Flight time (1.5 min hover, rest cruise, 80 % used) | 22 min | 24 min |
 | Holds the wings folded with power off | yes | no |
 | Drive limit, landing on one rear tip | about 5 g | about 3.5 g |
