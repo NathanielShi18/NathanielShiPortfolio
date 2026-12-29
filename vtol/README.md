@@ -4,7 +4,7 @@ A 1.0 m, fully 3D printed drone that hovers as a quadcopter and unfolds its wing
 
 ![General arrangement](drawings/VTL-6S-001-general-arrangement.jpg)
 
-**Status:** not built or flown yet. Joint test prints are under way. All flight and strength numbers are estimates from computer models. The CAD and simulations were made with AI tools (Claude) from my requirements, design decisions and print tests.
+**Status:** not built or flown yet. Joint test prints are under way. All flight and strength numbers are estimates from computer models. The CAD and simulations were made with AI tools from my requirements, design decisions and print tests.
 
 | | Slider crank | Direct crank |
 |---|---|---|
