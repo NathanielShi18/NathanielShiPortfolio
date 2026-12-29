@@ -16,7 +16,7 @@ import aerosandbox as asb
 from scipy.optimize import brentq
 
 RHO, MU, G = 1.2, 1.8e-5, 9.81
-MASS = 1.935                      # kg, slider version with sensors
+MASS = 1.913                      # kg, slider version with sensors
 CRUISE_V, CRUISE_T = 16.0, 0.553  # m/s, N per motor
 KV, R_MOTOR, I0 = 1700, 0.06, 1.1 # rpm/V, ohm, A
 FULL_V = 21.0                     # V at the motor at full throttle on 6S
