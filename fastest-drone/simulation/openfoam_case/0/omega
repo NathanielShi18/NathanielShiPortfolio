@@ -1,0 +1,2 @@
+FoamFile{version 2.0;format ascii;class volScalarField;object omega;}
+dimensions [0 0 -1 0 0 0 0];internalField uniform 7768.86352109589;boundaryField{inlet{type fixedValue;value uniform 7768.86;}outlet{type inletOutlet;inletValue uniform 7768.86;value uniform 7768.86;}side{type zeroGradient;}"(d_body|d_pod|d_arm)"{type omegaWallFunction;value uniform 7768.86;}symY{type symmetryPlane;}symZ{type symmetryPlane;}}

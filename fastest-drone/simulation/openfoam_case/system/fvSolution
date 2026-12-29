@@ -1,0 +1,2 @@
+FoamFile{version 2.0;format ascii;class dictionary;object fvSolution;}
+solvers{p{solver GAMG;smoother DICGaussSeidel;tolerance 1e-9;relTol .05;maxIter 60;}Phi{solver GAMG;smoother GaussSeidel;tolerance 1e-8;relTol .01;}"(U|k|omega|h)"{solver smoothSolver;smoother symGaussSeidel;tolerance 1e-10;relTol .1;}}SIMPLE{consistent no;nNonOrthogonalCorrectors 0;transonic no;pMinFactor 0.4;pMaxFactor 1.6;}potentialFlow{nNonOrthogonalCorrectors 5;}relaxationFactors{equations{U .5;k .5;omega .5;h .5;}fields{p .3;rho .05;}}
