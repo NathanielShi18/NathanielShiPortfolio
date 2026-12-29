@@ -152,7 +152,7 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
 /* Engineering report plates (speed quadcopter) */
 .eng { --line: #1b2733; --bar: #1f3347; }
 .plate, .sheet-table { border: 1.5px solid var(--line); background: #fff; color: #161a1f; gap: 0; min-width: 0; align-self: start; }
-.plate-bar { display: flex; gap: 16px; background: var(--bar); color: #fff; font: 500 12px/1.4 var(--f-mono); letter-spacing: .04em; padding: 6px 12px; }
+.plate-bar { display: flex; flex-wrap: wrap; gap: 2px 16px; background: var(--bar); color: #fff; font: 500 12px/1.4 var(--f-mono); letter-spacing: .04em; padding: 6px 12px; }
 .plate-bar span:first-child { color: #9fc3e6; white-space: nowrap; }
 .plate-bar span:nth-child(3) { margin-left: auto; white-space: nowrap; }
 .plate img { width: 100%; }
@@ -163,6 +163,7 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
 .sheet-table th { background: #e6ebf0; color: #2b3947; }
 .sheet-table th:last-child, .sheet-table td:last-child { border-right: 0; }
 .sheet-table tr.sum td { border-top: 1.5px solid var(--line); font-weight: 600; }
+.sheet-table { overflow-x: auto; }
 .sheet-table .scroll { overflow-x: auto; }
 .sheet-table .scroll table { min-width: 680px; }
 .sheet-table .note { border-top: 1px solid var(--line); padding: 7px 12px; font-size: 14px; color: #3c4650; }
