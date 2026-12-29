@@ -5,38 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathaniel Shi Engineering Portfolio</title>
 <meta name="description" content="Mechanical design portfolio of Nathaniel Shi, mechanical engineering student at UC Irvine.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: single reading column on a drawing-sheet ground; CAD views run wide, data set as drawing title blocks. */
 :root {
-  --paper: #f4f5f6;
+  --paper: #ffffff;
   --sheet: #ffffff;
   --ink: #161a1f;
   --ink-2: #4a525c;
   --rule: #d3d8de;
-  --accent: #b8501f;
+  --accent: #0b3d6e;
   --cad-ground: #eef0f4;
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --f-display: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --f-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --f-mono: Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121519; --sheet: #1a1e23; --ink: #e8ebee; --ink-2: #a3acb6;
-    --rule: #2f363e; --accent: #e07a45; --cad-ground: #e9ecf1; color-scheme: dark;
+    --rule: #2f363e; --accent: #8ab4e0; --cad-ground: #e9ecf1; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121519; --sheet: #1a1e23; --ink: #e8ebee; --ink-2: #a3acb6;
-  --rule: #2f363e; --accent: #e07a45; --cad-ground: #e9ecf1; color-scheme: dark;
+  --rule: #2f363e; --accent: #8ab4e0; --cad-ground: #e9ecf1; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 body {
   background: var(--paper); color: var(--ink);
-  font-family: var(--f-body); font-size: 17px; line-height: 1.6;
+  font-family: var(--f-body); font-size: 16px; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0 48px;
@@ -63,7 +60,7 @@ p { margin: 0; }
 .contact .email { font-family: var(--f-mono); font-size: 14px; user-select: all; }
 .copy {
   font: 500 12px var(--f-mono); letter-spacing: .06em; text-transform: uppercase;
-  background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer; border-radius: 3px;
+  background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer; border-radius: 0;
 }
 .copy:hover { border-color: var(--ink-2); }
 
@@ -82,7 +79,7 @@ figcaption { font-size: 14px; color: var(--ink-2); }
 figcaption b { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; color: var(--ink); margin-right: 6px; }
 
 .hero-fig { margin-top: 8px; }
-a.zoom { display: block; cursor: zoom-in; }
+a.sheet { display: block; cursor: zoom-in; border: 1px solid var(--rule); background: #fff; }
 
 /* Title block */
 .titleblock {
@@ -328,59 +325,72 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
     <span class="label">In progress · 2026-2027</span>
     <h3 id="next">Next version: 6S folding-wing airframe</h3>
   </div>
-  <p class="col">The next airframe grows to a 1.0 m span and a 6S battery, and its wings fold 120° between hover and cruise. The structure is fully 3D printed, with no carbon tubes. I set the requirements, layout, materials and print limits, and I print and test the joints. The CAD and simulations for this version are made with AI tools (Claude) under my direction. It has not flown: joint test prints are done or under way, and every flight and strength number below is an estimate from a computer model.</p>
+  <p class="col">The next airframe grows to a 1.0 m span and a 6S battery, and its wings fold 120° between hover and cruise. The structure is fully 3D printed, with no carbon tubes. I set the requirements, layout, materials and print limits, and I print and test the joints. The CAD and simulations for this version are made with AI tools (Claude) under my direction. It has not been built or flown yet, so every flight and strength number below is an estimate from a computer model.</p>
+  <p class="col">Click a sheet to open it full size, or <a href="vtol/drawings/drawing-set.pdf">open the full drawing set (PDF)</a>.</p>
 
   <figure>
-    <a class="cad zoom" href="img/v3-cruise-hover.jpg"><img src="img/v3-cruise-hover.jpg" alt="CAD of the 6S folding-wing drone in cruise with wings out, and in hover with wings folded back and motors pointing up" loading="lazy" width="2000" height="720"></a>
-    <figcaption><b>FIG 12</b>Slider-crank version in cruise and hover. Colors show materials: ASA gray, PA6-CF blue, PETG-CF orange, TPU purple, bought parts green.</figcaption>
+    <a class="sheet" href="vtol/drawings/VTL-6S-001-general-arrangement.jpg"><img src="vtol/drawings/VTL-6S-001-general-arrangement.jpg" alt="Drawing sheet with top, front and side views, two isometric views and a table of characteristics" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 12</b>General arrangement in cruise, with the folded hover position.</figcaption>
   </figure>
 
-  <dl class="titleblock" aria-label="Design targets of the next version">
-    <div><dt>Take-off mass</dt><dd>≈ 1.9 kg</dd></div>
-    <div><dt>Span</dt><dd>1.0 m</dd></div>
-    <div><dt>Wing fold</dt><dd>120° in 3 s</dd></div>
-    <div><dt>Battery</dt><dd>6S 2800 mAh</dd></div>
-    <div><dt>Flight time</dt><dd>≈ 22 min (est.)</dd></div>
-    <div><dt>Cruise speed</dt><dd>≈ 16 m/s (est.)</dd></div>
-    <div><dt>Thrust to weight</dt><dd>≈ 2.5 (est.)</dd></div>
-    <div><dt>Status</dt><dd>Joint tests</dd></div>
-  </dl>
-
-  <div class="sec-head"><span class="label">Simulation</span></div>
-  <div class="grid-2">
-    <figure>
-      <a class="cad zoom" href="img/v3-fold-torque.jpg"><img src="img/v3-fold-torque.jpg" alt="Charts of wing angle, airspeed and fold servo load during both transitions, for two fold drives" loading="lazy" width="1500" height="1260"></a>
-      <figcaption><b>FIG 13</b>Fold servo load through the transition, used to compare the slider crank with a direct crank.</figcaption>
-    </figure>
-    <figure>
-      <a class="cad zoom" href="img/v3-control-sim.jpg"><img src="img/v3-control-sim.jpg" alt="Charts of simulated flights in random wind, servo load, and what happens if the fold servos lose power" loading="lazy" width="1610" height="1242"></a>
-      <figcaption><b>FIG 14</b>Six-degree-of-freedom control simulation of the wing fold in random wind, and with the fold servos failing.</figcaption>
-    </figure>
-    <figure>
-      <a class="cad zoom" href="img/v3-joint-stress.jpg"><img src="img/v3-joint-stress.jpg" alt="Stress maps of the wing pivot ring and neck before and after the redraw" loading="lazy" width="1820" height="1008"></a>
-      <figcaption><b>FIG 15</b>Wing joint at a 5 g pull-up. Moving wall from the ring to the neck cut the peak from 30 to 24 MPa.</figcaption>
-    </figure>
-    <figure>
-      <a class="cad zoom" href="img/v3-frame-stress.jpg"><img src="img/v3-frame-stress.jpg" alt="Stress maps of the lower frames of both versions" loading="lazy" width="1560" height="900"></a>
-      <figcaption><b>FIG 16</b>Lower frame of both versions at 5 g, as a share of the strength of wet nylon.</figcaption>
-    </figure>
+  <div class="sec-head"><h3>Fold drive: slider crank or direct crank</h3></div>
+  <p class="col">Two complete versions were drawn to compare how the servos move the wings. The slider crank is preferred for the first build, because it holds the folded wings by geometry and its drive has more margin in a hard landing.</p>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-002-fold-drive-comparison.jpg"><img src="vtol/drawings/VTL-6S-002-fold-drive-comparison.jpg" alt="Drawing sheet with both fold drives in cruise and hover, a table of numbers and real-use pros and cons" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 13</b>Both fold drives in cruise and hover, with numbers and real-use pros and cons.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>In real use</th><th>Slider crank</th><th>Direct crank</th></tr></thead>
+      <tbody>
+        <tr><td>Take-off mass</td><td>1.93 kg</td><td>1.87 kg</td></tr>
+        <tr><td>Standing folded, power off</td><td>Holds</td><td>Not locked</td></tr>
+        <tr><td>Drive limit, landing on one rear tip</td><td>About 5 g</td><td>About 3.5 g</td></tr>
+        <tr><td>Peak servo load in transition</td><td>4.6 kg cm</td><td>3.3 kg cm</td></tr>
+        <tr><td>Upkeep</td><td>Rails and rollers must stay straight, clean and greased</td><td>Fewer moving parts, but two cranks to keep in step</td></tr>
+        <tr><td>Flight time, 6S 2800 mAh</td><td>22 min</td><td>24 min</td></tr>
+      </tbody>
+    </table>
   </div>
+
+  <div class="sec-head"><h3>Mass and balance</h3></div>
   <figure>
-    <a class="cad zoom" href="img/v3-battery.jpg"><img src="img/v3-battery.jpg" alt="Scatter chart of flight time against take-off weight for 6S batteries on both versions" loading="lazy" width="1760" height="896"></a>
-    <figcaption><b>FIG 17</b>Battery study. The 2800 mAh pack was kept for its size, XT60 plug and lower hover load.</figcaption>
+    <a class="sheet" href="vtol/drawings/VTL-6S-003-mass-properties.jpg"><img src="vtol/drawings/VTL-6S-003-mass-properties.jpg" alt="Drawing sheet with center of gravity marked on cruise and hover side views, mass by group and moments of inertia" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 14</b>Mass by group, center of gravity and moments of inertia. Static margin is 12 % of the mean chord.</figcaption>
+  </figure>
+  <p class="col"><a href="vtol/mass-properties/">Open the interactive 3D mass properties viewer</a> to click any part and see its mass, center of gravity and inertia.</p>
+
+  <div class="sec-head"><h3>Structural analysis</h3></div>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-101-fea-wing-fold-joint.jpg"><img src="vtol/drawings/VTL-6S-101-fea-wing-fold-joint.jpg" alt="Finite element stress plot of the wing fold joint with a before and after comparison" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 15</b>Fold joint at a 5 g pull-up. A deeper neck and a larger groove fillet cut the peak at the groove from 41 to 26 MPa.</figcaption>
+  </figure>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-102-fea-lower-frame.jpg"><img src="vtol/drawings/VTL-6S-102-fea-lower-frame.jpg" alt="Finite element stress plot of the lower frame from below and above" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 16</b>Lower frame at a 5 g pull-up, wet PA6-CF.</figcaption>
   </figure>
 
-  <div class="sec-head"><span class="label">Test plan</span></div>
-  <p class="col">The fold joint failed repeatedly on earlier airframes, so it gets tested before the next airframe is built. A first print-in-place ball joint moved freely at both 0.15 mm and 0.20 mm gaps. Two printed test benches are designed to check the models: one twists fold joints until they break, the other measures motor thrust.</p>
+  <div class="sec-head"><h3>Aerodynamics and flight simulation</h3></div>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-201-aerodynamics.jpg"><img src="vtol/drawings/VTL-6S-201-aerodynamics.jpg" alt="Pressure difference contour on the wing and tail with streamlines, span load, power and lift to drag plots" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 17</b>Vortex lattice model of the wing and tail in cruise, with span load, power and lift to drag.</figcaption>
+  </figure>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-301-flight-simulation.jpg"><img src="vtol/drawings/VTL-6S-301-flight-simulation.jpg" alt="Six plots of the hover to cruise transition, control in random wind, servo load and flight time" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 18</b>Transition, control in random wind, fold servo load and battery study.</figcaption>
+  </figure>
+
+  <div class="sec-head"><h3>Test benches</h3></div>
+  <p class="col">The fold joint failed repeatedly on earlier airframes, so it gets tested before the next airframe is built. A first print-in-place ball joint moved freely at both 0.15 mm and 0.20 mm gaps. These two benches are designed to check the models: one twists fold joints until they break, the other measures motor thrust.</p>
   <div class="grid-2">
-    <figure>
-      <a class="cad zoom" href="img/v3-torsion-rig.jpg"><img src="img/v3-torsion-rig.jpg" alt="Labeled drawing of the torsion test rig with lever, hanging scale, clamps and a test joint" loading="lazy" width="2000" height="1033"></a>
-      <figcaption><b>FIG 18</b>Torsion rig design for the fold joint: fillet radius, wall count and material are the test variables.</figcaption>
-    </figure>
-    <figure>
-      <a class="cad zoom" href="img/v3-thrust-stand.jpg"><img src="img/v3-thrust-stand.jpg" alt="Labeled drawing of the motor thrust stand with load cell, prop guard and clear sheet" loading="lazy" width="2000" height="1033"></a>
-      <figcaption><b>FIG 19</b>Thrust stand design with a 5 kg load cell and an Arduino logger.</figcaption>
-    </figure>
+  <figure>
+    <a class="sheet" href="vtol/drawings/BENCH-001-torsion-rig.jpg"><img src="vtol/drawings/BENCH-001-torsion-rig.jpg" alt="Drawing sheet of the torsion test rig with parts list" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 19</b>Torsion rig for the fold joint, up to about 20 N·m.</figcaption>
+  </figure>
+  <figure>
+    <a class="sheet" href="vtol/drawings/BENCH-002-thrust-stand.jpg"><img src="vtol/drawings/BENCH-002-thrust-stand.jpg" alt="Drawing sheet of the motor thrust stand with parts list" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 20</b>Motor thrust stand with a 5 kg load cell.</figcaption>
+  </figure>
   </div>
   <p class="col"><a href="https://github.com/NathanielShi18/NathanielShiPortfolio/tree/main/vtol">Simulation data, scripts and printable test parts are on GitHub</a>.</p>
 </section>
@@ -420,22 +430,22 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
     </div>
     <figure>
       <div class="photo"><img src="img/robot-photo.jpg" alt="Finished pneumatic robot with tire air tank on top, two printed decks with electronics and solenoid valve, and inline skate wheels" loading="lazy" width="900" height="1200" style="aspect-ratio: 3 / 4"></div>
-      <figcaption><b>FIG 20</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
+      <figcaption><b>FIG 21</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
     </figure>
   </div>
 
   <div class="grid-3 cad-row tall">
     <figure>
       <div class="cad"><img src="img/robot-cad-iso.jpg" alt="SolidWorks assembly of the robot, isometric view" loading="lazy" width="671" height="915"></div>
-      <figcaption><b>FIG 21</b>SolidWorks assembly, isometric view.</figcaption>
+      <figcaption><b>FIG 22</b>SolidWorks assembly, isometric view.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-side.jpg" alt="Side view showing the angled cylinder driving a rack into the drive gear" loading="lazy" width="627" height="854"></div>
-      <figcaption><b>FIG 22</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
+      <figcaption><b>FIG 23</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-bottom.jpg" alt="Underside view showing the bell-crank steering linkage and the geared drive axle" loading="lazy" width="768" height="739"></div>
-      <figcaption><b>FIG 23</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
+      <figcaption><b>FIG 24</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
     </figure>
   </div>
 

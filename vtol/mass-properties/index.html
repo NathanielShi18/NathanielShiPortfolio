@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>VTOL mass properties</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56606b,#a4aeb9);--line:light-dark(#d9dde2,#2c343d);--soft:light-dark(#f1f3f5,#1b2128);--view:light-dark(#eceff2,#1a2027);--key:#dbe6f2;--on:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 410px;overflow:hidden;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:4px 12px;font-weight:600;font-size:14px}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #1f7ae0;outline-offset:1px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+/* CAD window look */
+*{border-radius:0!important;letter-spacing:0!important}
+body,button,input,select{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif!important}
+.back{font-size:13px;color:inherit;margin-left:14px;font-weight:400}
+</style>
+</head><body>
+
+<style>
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;line-height:1.15;font-weight:800;margin:0;margin-right:auto}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px;white-space:nowrap}.seg button:first-of-type{border-radius:8px 0 0 8px;margin-left:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg span{align-self:center;margin-right:8px;font-size:14px;color:var(--mute)}
+</style>
+<header>
+<h1>VTOL mass properties <a class="back" href="../../index.html#next">Back to portfolio</a></h1>
+<div class="seg" id="ver" role="group" aria-label="Version"></div>
+<div class="seg" id="pose" role="group" aria-label="Wing position"><button data-p="0">Cruise</button><button data-p="1">Folded hover</button></div>
+<div class="seg" id="skins" role="group" aria-label="Skins"><span>Skins</span><button data-s="show">Show</button><button data-s="fade">Fade</button><button data-s="hide">Hide</button></div>
+</header>
+
+<style>
+#stage{position:relative;background:var(--view);overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.tools{position:absolute;display:flex;gap:6px;flex-wrap:wrap}
+#views{left:12px;bottom:12px}#acts{left:12px;top:12px;right:12px}
+#tip{position:absolute;pointer-events:none;background:var(--on);color:#fff;border-radius:6px;padding:5px 9px;font-size:14px;font-weight:600;max-width:270px;z-index:3}
+.tag{position:absolute;pointer-events:none;font-size:13px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--bg);color:var(--ink);white-space:nowrap;transform:translate(14px,-50%);left:0;top:0;opacity:.92}
+.tag.left{transform:translate(calc(-100% - 14px),-50%)}
+.tag.pt{background:var(--key);color:var(--on)}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;background:var(--view);font-weight:600;padding:20px}
+#load progress{width:240px;accent-color:var(--ink)}
+</style>
+<section id="stage" aria-label="3D model">
+<canvas id="gl" aria-label="3D model of the drone. Click a part to see its mass. The parts list picks parts too."></canvas>
+<div class="tools" id="acts"><button id="more" aria-pressed="false" title="Or hold Shift while you click">Pick several</button><button id="hide" disabled>Hide picked</button><button id="back" disabled>Bring all back</button></div>
+<div class="tools" id="views"><button data-v="iso">3D</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="top">Top</button><button id="fit">Fit</button></div>
+<div id="tip" hidden></div>
+<div class="tag" id="tcg" hidden></div><div class="tag pt" id="tsel" hidden></div><div class="tag left" id="tref" hidden></div>
+<div id="load"><span id="msg">Loading the model</span><progress id="prog" max="1" value="0"></progress></div>
+</section>
+
+<style>
+aside{border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain}
+#info{padding:16px 18px 18px}
+#info h2{font-size:20px;line-height:1.2;font-weight:800;margin:0 0 4px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 12px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #0004;margin-right:6px;vertical-align:-1px;flex:none}
+.slab{background:var(--key);color:var(--on);margin:0 -18px 12px;padding:10px 18px;display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.slab b{font-size:36px;line-height:1.1;font-weight:800;letter-spacing:-.02em}.slab span{font-size:15px;font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+dt,dd{padding:6px 0;border-bottom:1px solid var(--line);margin:0}dt{color:var(--mute);padding-right:14px}dd{text-align:right;font-weight:600}
+.xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 10px}
+.xyz div{background:var(--soft);border-radius:8px;padding:6px 10px}.xyz small{display:block;font-size:13px;color:var(--mute)}.xyz b{font-size:19px}
+h3{font-size:15px;font-weight:700;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:15px}
+details p{font-size:14px;color:var(--mute);margin:8px 0}
+.mx{width:100%;border-collapse:collapse;font-size:14px}.mx td,.mx th{padding:4px 0 4px 8px;text-align:right;border-bottom:1px solid var(--line);font-weight:500}.mx th{color:var(--mute);text-align:left;padding-left:0}
+.rail{position:relative;height:74px;margin:6px 4px 2px}
+.rail i{position:absolute;top:36px;height:2px;left:0;right:0;background:var(--ink)}
+.rail u{position:absolute;top:28px;width:3px;height:18px;margin-left:-1.5px;background:var(--ink);text-decoration:none}
+.rail em{position:absolute;top:33px;height:8px;background:var(--key)}
+.rail svg{position:absolute;top:26px;width:22px;margin-left:-11px}
+.rail span{position:absolute;font-size:13px;font-weight:600;white-space:nowrap}
+.pick{list-style:none;margin:0 0 10px;padding:0}.pick li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);font-size:15px}.pick li span:nth-child(2){flex:1}.pick button{border:0;min-width:40px;background:none}
+</style>
+<aside>
+<section id="info" aria-live="polite"></section>
+<style>
+#list{border-top:8px solid var(--soft);padding:14px 18px 0}
+#list h2{font-size:18px;font-weight:800;margin:0 0 8px}
+#q{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+#sort{margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#rows{display:block}
+#rows button{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 9px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 6px;font-weight:600;font-size:15px;line-height:1.25;min-height:44px;background:none}
+#rows button:hover{background:var(--soft)}
+#rows button.on{background:var(--key);color:var(--on)}#rows button.on small{color:var(--on)}
+#rows button.off .nm{opacity:.45}
+#rows .dot{margin:0}#rows small{display:block;font-size:13px;font-weight:500;color:var(--mute)}#rows .g{text-align:right;white-space:nowrap}
+#sum{display:flex;justify-content:space-between;font-weight:800;padding:12px 6px}
+footer{padding:14px 18px 28px;font-size:14px;color:var(--mute);border-top:8px solid var(--soft)}footer p{margin:0 0 8px}
+@media(max-width:1240px){h1{font-size:17px}header{gap:8px 14px;padding:8px 14px}.seg button{padding:4px 8px;font-size:13px}.seg span{margin-right:6px}}
+@media(max-width:820px){
+body{grid-template:auto minmax(260px,46%) minmax(0,1fr)/minmax(0,1fr)}
+header{padding:8px 12px;gap:6px}header button{min-height:38px}h1{width:100%;font-size:18px}
+aside{border-left:0;border-top:1px solid var(--line)}
+.seg button{padding:4px 9px;font-size:13px}.tools button{padding:4px 10px;font-size:13px}#views{left:8px;bottom:8px}#acts{left:8px;top:8px}
+#info{padding-top:12px}}
+@media(max-width:480px){.seg{width:100%}.seg button{flex:1}#skins span{margin-right:10px}}
+</style>
+<section id="list">
+<h2>Parts by mass</h2>
+<input id="q" type="search" placeholder="Search parts, material, wing side" aria-label="Search parts" autocomplete="off">
+<div id="sort"><button data-k="g" aria-pressed="true">Heaviest first</button><button data-k="n" aria-pressed="false">A to Z</button><button id="grp" aria-pressed="true">Group fasteners</button></div>
+<div id="rows"></div>
+<div id="sum"></div>
+</section>
+<footer id="foot"></footer>
+</aside>
+
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL={asa:'#D9DCE0',pa6:'#2F6FB3',petg:'#E07B28',tpu:'#8A5BD1',buy:'#3E9B5F'};
+const n1=x=>{const s=(Math.abs(x)<.05?0:x).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});return s};
+const gm=x=>x<1&&x>0?x.toFixed(2):n1(x);
+const sig=x=>{const a=Math.abs(x);return a<1e-9?'0':a>=100?Math.round(x).toLocaleString('en-US'):a>=1?x.toFixed(1):x.toFixed(3)};
+const kg=x=>(x*1e-9).toFixed(4);
+const st={v:0,p:0,skins:'show',more:false,sel:new Set,gone:new Set,q:'',sort:'g',grp:true};
+try{const s=JSON.parse(localStorage.getItem('wfv-mass')||'{}');if(['show','fade','hide'].includes(s.skins))st.skins=s.skins;if(s.p===1)st.p=1;st.key=s.key}catch(e){}
+const keep=()=>{try{localStorage.setItem('wfv-mass',JSON.stringify({skins:st.skins,p:st.p,key:V[st.v].key}))}catch(e){}};
+let V=[],ALL=[],P=[],byId=new Map,same=new Map;
+
+/* ---- mass math: every number on the page comes through this one function ---- */
+const combine=(L,p)=>{let m=0,c=[0,0,0];for(const a of L){m+=a.g;for(let i=0;i<3;i++)c[i]+=a.g*a.c[p][i]}c=c.map(x=>m?x/m:0);
+  const I=[0,0,0,0,0,0];for(const a of L){const[x,y,z]=a.c[p].map((q,i)=>q-c[i]),g=a.g,t=a.I[p];
+    I[0]+=t[0]+g*(y*y+z*z);I[1]+=t[1]+g*(x*x+z*z);I[2]+=t[2]-g*x*y;I[3]+=t[3]-g*x*z;I[4]+=t[4]-g*y*z;I[5]+=t[5]+g*(x*x+y*y)}
+  return{m,c,I}};
+const eigen=I=>{const A=[[I[0],I[2],I[3]],[I[2],I[1],I[4]],[I[3],I[4],I[5]]],U=[[1,0,0],[0,1,0],[0,0,1]];
+  for(let k=0;k<40;k++)for(const[p,q]of[[0,1],[0,2],[1,2]]){if(Math.abs(A[p][q])<1e-12*(Math.abs(A[p][p])+Math.abs(A[q][q])+1e-30))continue;
+    const t=.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(t),s=Math.sin(t);
+    for(let i=0;i<3;i++){const a=A[i][p],b=A[i][q];A[i][p]=c*a-s*b;A[i][q]=s*a+c*b}
+    for(let i=0;i<3;i++){const a=A[p][i],b=A[q][i];A[p][i]=c*a-s*b;A[q][i]=s*a+c*b}
+    for(let i=0;i<3;i++){const a=U[i][p],b=U[i][q];U[i][p]=c*a-s*b;U[i][q]=s*a+c*b}}
+  return[0,1,2].map(i=>({v:A[i][i],d:[U[0][i],U[1][i],U[2][i]]})).sort((a,b)=>a.v-b.v)};
+
+/* ---- 3D scene ---- */
+const T=THREE,gl=$('gl'),stage=$('stage');
+const R=new T.WebGLRenderer({canvas:gl,antialias:true,alpha:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const S=new T.Scene,cam=new T.PerspectiveCamera(24,1,20,12000);cam.up.set(0,0,1);
+S.add(new T.HemisphereLight(0xffffff,0x9aa3ad,.72));const sun=new T.DirectionalLight(0xffffff,.5);cam.add(sun);sun.position.set(-.5,.9,.6);S.add(cam);
+const ctl=new T.OrbitControls(cam,gl);ctl.enableDamping=false;ctl.rotateSpeed=.9;
+const body=new T.Group,over=new T.Group;S.add(body,over);
+let dirty=true;const draw=()=>{dirty=true};ctl.addEventListener('change',draw);
+const mats={};
+const mat=(col,mode)=>mats[col+mode]||(mats[col+mode]=(()=>{const c=new T.Color(COL[col]),o={polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,specular:0x222222,shininess:25,side:T.DoubleSide};
+  if(mode=='sel')return new T.MeshPhongMaterial({...o,color:0xffcf1f,emissive:0x5a4300});
+  if(mode=='fade')return new T.MeshPhongMaterial({...o,color:c,transparent:true,opacity:.15,depthWrite:false});
+  return new T.MeshPhongMaterial({...o,color:c,emissive:mode=='hov'?0x222218:0})})());
+const eMat=new T.LineBasicMaterial({color:0x14181d,transparent:true,opacity:.55}),eFade=new T.LineBasicMaterial({color:0x5a6570,transparent:true,opacity:.22,depthWrite:false}),eSel=new T.LineBasicMaterial({color:0x6b4e00});
+const ghost=new T.MeshBasicMaterial({color:0xffcf1f,transparent:true,opacity:.42,depthTest:false,depthWrite:false});
+const raw=new Map,geo=new Map;
+const b64=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new C(u.buffer)};
+/* smooth shading inside a face, sharp at corners over 32 degrees; the sharp corners also give the dark outlines */
+const shape=id=>{if(geo.has(id))return geo.get(id);const d=raw.get(id),q=b64(d.p,Uint16Array),ix=b64(d.i,Uint16Array),nv=q.length/3,nt=ix.length/3,X=new Float32Array(q.length);
+  for(let i=0;i<nv;i++)for(let a=0;a<3;a++)X[3*i+a]=d.o[a]+q[3*i+a]*d.s[a];
+  const F=new Float32Array(nt*3),W=new Float32Array(nt*3);
+  for(let t=0;t<nt;t++){const a=3*ix[3*t],b=3*ix[3*t+1],c=3*ix[3*t+2],ux=X[b]-X[a],uy=X[b+1]-X[a+1],uz=X[b+2]-X[a+2],vx=X[c]-X[a],vy=X[c+1]-X[a+1],vz=X[c+2]-X[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz)||1;
+    F[3*t]=nx/l;F[3*t+1]=ny/l;F[3*t+2]=nz/l;
+    for(let k=0;k<3;k++){const o=3*ix[3*t+k],r=3*ix[3*t+(k+1)%3],s=3*ix[3*t+(k+2)%3],ax=X[r]-X[o],ay=X[r+1]-X[o+1],az=X[r+2]-X[o+2],bx=X[s]-X[o],by=X[s+1]-X[o+1],bz=X[s+2]-X[o+2];W[3*t+k]=Math.acos(Math.max(-1,Math.min(1,(ax*bx+ay*by+az*bz)/(Math.hypot(ax,ay,az)*Math.hypot(bx,by,bz)||1))))*l}}
+  const st=new Uint32Array(nv+1);for(const i of ix)st[i+1]++;for(let i=0;i<nv;i++)st[i+1]+=st[i];const at=st.slice(),C=new Uint32Array(ix.length);for(let k=0;k<ix.length;k++)C[at[ix[k]]++]=k;
+  const Q=new Float32Array(nt*9),N=new Float32Array(nt*9);
+  for(let k=0;k<ix.length;k++){const t=k/3|0,i=ix[k];let x=0,y=0,z=0;for(let j=st[i];j<st[i+1];j++){const c=C[j],u=c/3|0;if(F[3*u]*F[3*t]+F[3*u+1]*F[3*t+1]+F[3*u+2]*F[3*t+2]>.85){x+=F[3*u]*W[c];y+=F[3*u+1]*W[c];z+=F[3*u+2]*W[c]}}
+    const l=Math.hypot(x,y,z);if(l>0){N[3*k]=x/l;N[3*k+1]=y/l;N[3*k+2]=z/l}else N.set(F.subarray(3*t,3*t+3),3*k);Q[3*k]=X[3*i];Q[3*k+1]=X[3*i+1];Q[3*k+2]=X[3*i+2]}
+  const E=new Map,L=[];for(let t=0;t<nt;t++)for(let k=0;k<3;k++){const a=ix[3*t+k],b=ix[3*t+(k+1)%3],y=a<b?a*65536+b:b*65536+a,o=E.get(y);if(o===undefined)E.set(y,t);else{if(o>=0&&F[3*o]*F[3*t]+F[3*o+1]*F[3*t+1]+F[3*o+2]*F[3*t+2]<.82)L.push(X[3*a],X[3*a+1],X[3*a+2],X[3*b],X[3*b+1],X[3*b+2]);E.set(y,-1)}}
+  const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(Q,3));g.setAttribute('normal',new T.BufferAttribute(N,3));g.computeBoundingSphere();g.computeBoundingBox();
+  const e=new T.BufferGeometry;e.setAttribute('position',new T.Float32BufferAttribute(L,3));e.computeBoundingSphere();const o={g,e};geo.set(id,o);raw.delete(id);return o};
+
+/* the balance ball: the usual quartered mark, always facing you, drawn over everything */
+const ball=dark=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),arc=(r,f,a=0,b=7)=>{x.fillStyle=f;x.beginPath();x.moveTo(64,64);x.arc(64,64,r,a,b);x.fill()};arc(63,'#fff');arc(58,dark);arc(50,'#fff');arc(50,dark,-Math.PI/2,0);arc(50,dark,Math.PI/2,Math.PI);
+  const o=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));o.renderOrder=20;o.visible=false;over.add(o);return o};
+const cgBall=ball('#0b0d10'),selBall=ball('#c4006a');selBall.renderOrder=24;
+const refLine=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,-140),new T.Vector3(0,0,140)]),new T.LineDashedMaterial({color:0xc4006a,dashSize:9,gapSize:6,depthTest:false,transparent:true}));refLine.computeLineDistances();refLine.renderOrder=19;refLine.visible=false;over.add(refLine);
+
+let M=new Map,hov=null;
+const build=()=>{body.clear();M=new Map;for(const a of P)if(a.sh.length){const s=shape(a.sh[0]),m=new T.Mesh(s.g),e=new T.LineSegments(s.e,eMat),h=new T.Mesh(s.g,ghost);h.renderOrder=10;h.visible=false;for(const o of[m,e,h])o.matrixAutoUpdate=false;m.userData=a;body.add(m,e,h);M.set(a.id,{a,m,e,h})}pose()};
+const pose=()=>{for(const o of M.values()){const q=o.a.m[st.p],s=shape(o.a.sh[Math.min(st.p,o.a.sh.length-1)]);o.m.geometry=o.h.geometry=s.g;o.e.geometry=s.e;o.m.matrix.set(...q.slice(0,12),0,0,0,1);o.e.matrix.copy(o.m.matrix);o.h.matrix.copy(o.m.matrix)}body.updateMatrixWorld(true);paint()};
+const shown=a=>a.sh.length&&!st.gone.has(a.id)&&!(a.skin&&st.skins=='hide'&&!st.sel.has(a.id));
+const paint=()=>{for(const o of M.values()){const a=o.a,on=st.sel.has(a.id),v=shown(a),f=a.skin&&st.skins=='fade'&&!on;o.m.visible=!!v;o.e.visible=!!v;o.h.visible=!!(on&&v);o.m.material=mat(a.col,on?'sel':f?'fade':hov===a.id?'hov':'');o.m.renderOrder=f?3:0;o.e.material=on?eSel:f?eFade:eMat}
+  const w=combine(P,st.p);cgBall.position.set(...w.c);cgBall.visible=true;
+  const L=picked();selBall.visible=L.length>0;if(L.length)selBall.position.set(...combine(L,st.p).c);
+  refLine.visible=true;const y=st.p?V[st.v].thrust[1][1]:V[st.v].np;refLine.position.set(0,y,w.c[2]);$('tref').textContent=(st.p?'Thrust center y ':'Neutral point y ')+(st.p?n1(y):'about '+y);draw()};
+const picked=()=>P.filter(a=>st.sel.has(a.id));
+
+const DIR={iso:[.75,-1,.72],front:[0,-1,.0001],side:[1,0,.0001],top:[0,-.0001,1]};let dir='iso';
+const corners=L=>{const C=[];for(const a of L){const o=M.get(a.id);if(!o)continue;const b=o.m.geometry.boundingBox;for(let i=0;i<8;i++)C.push(new T.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(o.m.matrix))}return C};
+const fit=(L,d)=>{const C=corners(L);if(!C.length)return;const v=d?new T.Vector3(...DIR[d]).normalize():cam.position.clone().sub(ctl.target).normalize(),r=new T.Vector3,u=new T.Vector3,z=new T.Vector3,c=new T.Box3().setFromPoints(C).getCenter(new T.Vector3);
+  cam.position.copy(c).add(v);cam.lookAt(c);cam.updateMatrixWorld();cam.matrixWorld.extractBasis(r,u,z);const H=stage.clientHeight,free=Math.max(.5,1-116/H),th=Math.tan(cam.fov*Math.PI/360)*free,ta=Math.tan(cam.fov*Math.PI/360)*cam.aspect*.95,q=new T.Vector3;let D=0;
+  /* slide sideways until the outermost points touch both edges equally, then set the distance */
+  for(let n=0;n<4;n++){let a=-1e9,b=-1e9,e=-1e9,f=-1e9;for(const p of C){q.copy(p).sub(c);const x=q.dot(r),y=q.dot(u),w=q.dot(z);a=Math.max(a,w+x/ta);b=Math.max(b,w-x/ta);e=Math.max(e,w+y/th);f=Math.max(f,w-y/th)}c.addScaledVector(r,(a-b)*ta/2).addScaledVector(u,(e-f)*th/2);D=Math.max((a+b)/2,(e+f)/2)}
+  D=Math.max(D,90);ctl.target.copy(c);cam.position.copy(c).addScaledVector(z,D);ctl.update();draw()};
+const fitAll=d=>fit(P.filter(shown),d);
+const tag=(el,p,on)=>{el.hidden=!on;if(!on)return;const v=p.clone().project(cam);if(v.z>1){el.hidden=true;return}el.style.left=(v.x+1)/2*stage.clientWidth+'px';el.style.top=(1-v.y)/2*stage.clientHeight+'px'};
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);const was=cam.aspect;cam.aspect=w/h;cam.updateProjectionMatrix();if(M.size&&Math.abs(was-cam.aspect)>.02)fitAll();draw()};
+const ro=new ResizeObserver(size);ro.observe(stage);
+const loop=()=>{requestAnimationFrame(loop);if(!dirty)return;dirty=false;const k=Math.tan(cam.fov*Math.PI/360)*2/Math.max(stage.clientHeight,1);
+  for(const[b,px]of[[cgBall,30],[selBall,23]])b.scale.setScalar(cam.position.distanceTo(b.position)*k*px);
+  R.render(S,cam);tag($('tcg'),cgBall.position,cgBall.visible);tag($('tsel'),selBall.position,selBall.visible);if(selBall.visible){const a=$('tcg'),b=$('tsel'),x=parseFloat(a.style.left)-parseFloat(b.style.left),y=parseFloat(a.style.top)-parseFloat(b.style.top);a.classList.toggle('left',Math.abs(y)<26&&x<170&&x>-60)}else $('tcg').classList.remove('left');tag($('tref'),new T.Vector3(0,refLine.position.y,refLine.position.z-140),refLine.visible)};
+
+/* ---- picking ---- */
+const ray=new T.Raycaster,pt=new T.Vector2;
+const hit=e=>{const b=gl.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(pt,cam);
+  const L=ray.intersectObjects([...M.values()].filter(o=>o.m.visible).map(o=>o.m),false);if(!L.length)return null;
+  const solid=L.find(h=>!(h.object.userData.skin&&st.skins=='fade'));return(solid||L[0]).object.userData};
+const choose=(ids,add)=>{const L=[].concat(ids);if(add){const all=L.every(i=>st.sel.has(i));L.forEach(i=>all?st.sel.delete(i):st.sel.add(i))}else st.sel=new Set(L);refresh()};
+let down=null,fingers=new Set,moved=0;
+gl.addEventListener('pointerdown',e=>{fingers.add(e.pointerId);down=fingers.size==1&&e.button==0?[e.clientX,e.clientY]:null;$('tip').hidden=true});
+const lift=e=>{fingers.delete(e.pointerId)};
+gl.addEventListener('pointercancel',e=>{lift(e);down=null});
+gl.addEventListener('pointerup',e=>{lift(e);if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;down=null;const a=hit(e),add=e.shiftKey||e.ctrlKey||e.metaKey||st.more;if(a)choose(a.id,add);else if(!add)choose([],false);if(a)scrollRow(a.id)});
+let mv=null;
+gl.addEventListener('pointermove',e=>{if(e.pointerType=='touch'||e.buttons)return;if(!mv)requestAnimationFrame(()=>{const q=mv;mv=null;if(q)over_(q)});mv=e});
+gl.addEventListener('pointerleave',()=>{mv=null;$('tip').hidden=true;if(hov){hov=null;paint()}});
+const over_=e=>{const a=hit(e),id=a?a.id:null,t=$('tip');if(id!==hov){hov=id;paint()}gl.style.cursor=a?'pointer':'grab';t.hidden=!a;if(!a)return;t.textContent=a.name+', '+gm(a.g)+' g';const b=stage.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;t.style.left=Math.max(4,Math.min(x+16,b.width-t.offsetWidth-6))+'px';t.style.top=(y+20+t.offsetHeight>b.height?y-t.offsetHeight-12:y+20)+'px'};
+
+/* ---- panel ---- */
+const xyz=(c,l=['x','y','z'])=>'<div class="xyz">'+c.map((v,i)=>`<div><small>${l[i]}</small><b>${v}</b></div>`).join('')+'</div>';
+const place=a=>[a.io,a.where].filter(Boolean).join(', ');
+const inertia=(I,open)=>{const e=eigen(I),top=e[2].v,sg=x=>top>=100&&Math.abs(x)<.5?'0':sig(x);return`<details id="inr"${open?' open':''}><summary>Moments of inertia, g mm²</summary><table class="mx"><tr><th>Principal</th><td>Moment</td><td colspan="3">Axis direction x, y, z</td></tr>${e.map((q,i)=>`<tr><th>P${'xyz'[i]}</th><td>${sg(q.v)}</td>${q.d.map(x=>`<td>${(Math.abs(x)<5e-4?0:x).toFixed(3)}</td>`).join('')}</tr>`).join('')}</table>
+<p>About its own CG, along the drone's axes:</p><table class="mx"><tr><th></th><td>x</td><td>y</td><td>z</td></tr>${[[0,2,3],[2,1,4],[3,4,5]].map((r,i)=>`<tr><th>L${'xyz'[i]}</th>${r.map((k,j)=>`<td>${sg(i==j?I[k]:-I[k])}</td>`).join('')}</tr>`).join('')}</table>
+<p>Off the diagonal is the plain sum of mass times both distances, with no minus sign. 1 kg m² = 1,000,000,000 g mm².</p></details>`};
+const ico='<svg viewBox="-12 -12 24 24"><circle r="11" fill="#fff" stroke="#0b0d10" stroke-width="2"/><path d="M0 0V-11A11 11 0 0 1 11 0ZM0 0V11A11 11 0 0 1 -11 0Z" fill="#0b0d10"/></svg>';
+const twins=a=>same.get(a.tw)||[a];
+const rail=(y,ref,name)=>{const lo=Math.min(y,ref)-24,hi=Math.max(y,ref)+36,X=v=>(v-lo)/(hi-lo)*100,l=y<ref;return`<div class="rail"><em style="left:${X(Math.min(y,ref))}%;width:${X(Math.max(y,ref))-X(Math.min(y,ref))}%"></em><i></i><u style="left:${X(ref)}%"></u><span style="left:${X(y)}%;top:0;transform:translateX(${l?'calc(-100% + 11px)':'-11px'})">CG ${n1(y)}</span><span style="left:${X(ref)}%;top:0;transform:translateX(${l?'4px':'calc(-100% - 4px)'})">${name}</span><div>${ico.replace('<svg',`<svg style="left:${X(y)}%"`)}</div><span style="left:0;top:50px;color:var(--mute)">nose</span><span style="right:0;top:50px;color:var(--mute)">tail</span></div>`};
+const info=()=>{const L=picked(),W=combine(P,st.p),v=V[st.v],open=!!$('inr')?.open,el=$('info');let h;
+  if(!L.length){const o=combine(P,1-st.p),d=st.p?v.thrust[1][1]:v.np,gap=d-W.c[1];
+    h=`<h2>Whole drone, ${st.p?'folded for hover':'wings open for cruise'}</h2><p class="sub">${esc(v.name)}, ${P.length} parts. Click a part to see its own numbers.</p>
+<div class="slab"><b>${n1(W.m)} g</b><span>total mass</span></div>
+<h3>Center of gravity, mm</h3>${xyz(W.c.map(n1),['x, right','y, to the tail','z, up'])}
+${rail(W.c[1],d,st.p?'thrust center '+n1(d):'neutral point about '+d)}
+<dl>${st.p?`<dt>Thrust center (mean of the 4 motors)</dt><dd>y ${n1(d)} mm</dd><dt>CG to thrust center</dt><dd>${n1(Math.abs(gap))} mm ${gap>0?'ahead of it':'behind it'}</dd>`:`<dt>Neutral point (simulation)</dt><dd>y about ${d} mm</dd><dt>Margin, ${d} - CG</dt><dd>${n1(gap)} mm ${gap>0?'(stable)':'(not stable)'}</dd>`}
+<dt>CG ${st.p?'in cruise':'when folded'}</dt><dd>y ${n1(o.c[1])} mm</dd></dl>
+<h3>Inertia about the CG, kg m²</h3>${xyz([kg(W.I[1]),kg(W.I[0]),kg(W.I[5])],['roll','pitch','yaw'])}${inertia(W.I,open)}`}
+  else if(L.length==1){const a=L[0],t=twins(a),k=t.indexOf(a)+1,sum=t.reduce((s,x)=>s+x.g,0),kind=a.kind=='allowance'?'(allowance, not drawn)':'('+a.kind+(a.note?', '+a.note:'')+')';
+    h=`<h2>${esc(a.name)} ${esc(kind)}</h2><p class="sub">${esc(place(a))}</p>
+<div class="slab"><b>${gm(a.g)} g</b><span>${(a.g/W.m*100).toFixed(a.g/W.m<.01?2:1)}% of the drone</span></div>
+<h3>Center of gravity, mm</h3>${xyz(a.c[st.p].map(n1))}
+<dl>${a.mat?`<dt>Material</dt><dd><i class="dot" style="background:${COL[a.col]}"></i>${esc(a.mat)}</dd>`:''}${a.set?`<dt>Print settings</dt><dd>${esc(a.set)}</dd>`:''}
+${a.sh.length?`<dt>Box size x, y, z</dt><dd>${a.b[st.p].map(n1).join(' x ')} mm</dd>`:''}<dt>Mass from</dt><dd>${{sliced:'a slicer run',shell:'model, walls and infill',solid:a.kind=='printed'?'model volume, as printed':'model volume and material',stated:'stated part weight',guess:'a guess'}[a.how]}</dd>
+${t.length>1?`<dt>Identical parts</dt><dd>${k} of ${t.length}, all ${t.length}: ${gm(sum)} g</dd>`:''}</dl>
+<div class="row">${t.length>1?`<button data-a="prev" aria-label="Previous identical part">&#8249;</button><button data-a="next" aria-label="Next identical part">&#8250;</button><button data-a="all">Pick all ${t.length}</button>`:''}${a.sh.length?'<button data-a="zoom">Zoom to it</button>':''}<button data-a="clear">Clear</button></div>${a.sh.length?inertia(a.I[st.p],open):'<p class="sub" style="margin-top:12px">Counted as one point at this place.</p>'}`}
+  else{const C=combine(L,st.p),t=twins(L[0]),one=t.length==L.length&&L.every(x=>x.tw==L[0].tw);
+    h=`<h2>${one?`All ${L.length}: ${esc(L[0].name)}`:L.length+' parts together'}</h2><p class="sub">${one?gm(L[0].g)+' g each':'Combined, as if they were one part'}</p>
+<div class="slab"><b>${gm(C.m)} g</b><span>${(C.m/W.m*100).toFixed(1)}% of the drone</span></div><h3>Combined center of gravity, mm</h3>${xyz(C.c.map(n1))}
+<ul class="pick">${L.slice(0,12).map(a=>`<li><i class="dot" style="background:${COL[a.col]}"></i><span>${esc(a.name)}, ${esc(place(a))}</span><b>${gm(a.g)} g</b><button data-x="${esc(a.id)}" aria-label="Take out ${esc(a.name)}">&times;</button></li>`).join('')}${L.length>12?`<li><span></span><span>and ${L.length-12} more</span></li>`:''}</ul>
+<div class="row"><button data-a="zoom">Zoom to them</button><button data-a="clear">Clear</button></div>${inertia(C.I,open)}`}
+  el.innerHTML=h;const any=L.some(a=>a.sh.length);$('hide').disabled=!any;$('back').disabled=!st.gone.size;$('tcg').textContent='CG';$('tsel').textContent=L.length>1?'CG of these '+L.length:'CG of this part'};
+$('info').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=picked();if(b.dataset.x)return choose(b.dataset.x,true);const a=L[0],t=a&&twins(a),i=t&&t.indexOf(a);
+  ({clear:()=>choose([]),zoom:()=>fit(L),all:()=>choose(t.map(x=>x.id)),next:()=>choose(t[(i+1)%t.length].id),prev:()=>choose(t[(i+t.length-1)%t.length].id)})[b.dataset.a]()});
+
+/* ---- parts list ---- */
+let groups=[];
+const list=()=>{const q=st.q.toLowerCase().split(/\s+/).filter(Boolean),ok=a=>{const s=[a.name,a.kind,a.mat,a.where,a.io,a.skin?'skin':''].join(' ').toLowerCase();return q.every(w=>s.includes(w))};groups=[];const G=new Map;
+  for(const a of P)if(ok(a)){const k=st.grp&&a.fast?a.tw:a.id;if(G.has(k))G.get(k).push(a);else{const r=[a];G.set(k,r);groups.push(r)}}
+  const g=r=>r.reduce((s,a)=>s+a.g,0);groups.sort((a,b)=>st.sort=='g'?g(b)-g(a)||a[0].name.localeCompare(b[0].name):a[0].name.localeCompare(b[0].name)||g(b)-g(a));
+  const all=combine(P,0).m;$('rows').innerHTML=groups.map((r,i)=>{const a=r[0],s=g(r);return`<button data-i="${i}"><i class="dot" style="background:${COL[a.col]}"></i><span class="nm">${r.length>1?r.length+' x ':''}${esc(a.name)}<small>${r.length>1?gm(a.g)+' g each, bought':esc([a.kind=='allowance'?'not drawn':a.kind,a.mat,place(a)].filter(Boolean).join(', '))}</small></span><span class="g">${gm(s)} g<small>${(s/all*100).toFixed(1)}%</small></span></button>`}).join('')||'<p class="sub">No part matches. Try "wing", "screw" or "PETG".</p>';
+  const n=groups.reduce((s,r)=>s+r.length,0),t=groups.reduce((s,r)=>s+g(r),0);$('sum').innerHTML=`<span>${n==P.length?'All':'These'} ${n} parts</span><span>${n1(t)} g</span>`;mark()};
+const mark=()=>{$$('#rows button').forEach(b=>{const r=groups[b.dataset.i];b.classList.toggle('on',r.some(a=>st.sel.has(a.id)));b.classList.toggle('off',r.every(a=>st.gone.has(a.id)))})};
+const scrollRow=id=>{const i=groups.findIndex(r=>r.some(a=>a.id==id)),b=$('rows').children[i],p=$$('aside')[0];p.scrollTop=0;if(b)b.dataset.last=1};
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=groups[b.dataset.i].map(a=>a.id),add=e.shiftKey||e.ctrlKey||e.metaKey||st.more,was=!add&&r.length==st.sel.size&&r.every(i=>st.sel.has(i));r.forEach(i=>st.gone.delete(i));choose(was?[]:r,add);if(!add)$$('aside')[0].scrollTo({top:0})});
+$('q').addEventListener('input',e=>{st.q=e.target.value;list()});
+$('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='grp'){st.grp=!st.grp;b.setAttribute('aria-pressed',st.grp)}else{st.sort=b.dataset.k;$$('#sort [data-k]').forEach(x=>x.setAttribute('aria-pressed',x==b))}list()});
+
+const refresh=()=>{info();mark();paint()};
+const press=(id,f)=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',f(b)));
+const marks=()=>{press('ver',b=>+b.dataset.i==st.v);press('pose',b=>+b.dataset.p==st.p);press('skins',b=>b.dataset.s==st.skins)};
+$('pose').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.p=+b.dataset.p;keep();marks();pose();info();fitAll()});
+$('skins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.skins=b.dataset.s;keep();marks();paint()});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fitAll(b.dataset.v)});
+$('more').addEventListener('click',()=>{st.more=!st.more;$('more').setAttribute('aria-pressed',st.more)});
+$('hide').addEventListener('click',()=>{for(const a of picked())if(a.sh.length)st.gone.add(a.id);st.sel.clear();refresh()});
+$('back').addEventListener('click',()=>{st.gone.clear();if(st.skins=='hide'){st.skins='show';keep();marks()}refresh()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&st.sel.size)choose([])});
+
+/* ---- loading ---- */
+const got=new Set,bytes=async(f,step)=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);if(!r.body)return r.json();const rd=r.body.getReader(),C=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;C.push(value);n+=value.length;step&&step(n)}return JSON.parse(await new Blob(C).text())};
+let turn=0;
+const open_=async i=>{const me=++turn,v=V[i];st.v=i;keep();marks();$('load').hidden=false;$('msg').textContent='Loading '+v.name;
+  try{const need=v.files.map((f,k)=>[f,v.bytes[k]]).filter(x=>!got.has(x[0])),tot=need.reduce((s,x)=>s+x[1],0)||1,n=need.map(()=>0);
+    await Promise.all(need.map(async([f],k)=>{const d=await bytes(f,b=>{n[k]=b;if(me==turn){const q=n.reduce((a,b)=>a+b,0);$('prog').value=q/tot;$('msg').textContent=`Loading ${v.name}, ${(q/1e6).toFixed(1)} of ${(tot/1e6).toFixed(1)} MB`}});if(!got.has(f)){d.forEach(s=>raw.set(s.id,s));got.add(f)}}));
+    if(me!=turn)return;P=ALL.filter(a=>a.v==v.key);byId=new Map(P.map(a=>[a.id,a]));same=new Map;for(const a of P){a.tw=a.name+'|'+a.mat+'|'+a.g.toFixed(2);if(same.has(a.tw))same.get(a.tw).push(a);else same.set(a.tw,[a])}
+    st.sel=new Set([...st.sel].filter(x=>byId.has(x)));st.gone=new Set([...st.gone].filter(x=>byId.has(x)));$('msg').textContent='Drawing '+v.name;await new Promise(r=>setTimeout(r,20));if(me!=turn)return;
+    build();list();info();size();fitAll(first?'iso':null);first=false;$('load').hidden=true;document.documentElement.dataset.ready=v.key}
+  catch(e){if(me==turn)$('msg').textContent='The model did not load. Check the connection and reload the page. ('+e.message+')'}};
+let first=true;
+(async()=>{try{[V,ALL]=await Promise.all([bytes('versions.json'),bytes('parts.json')])}catch(e){$('msg').textContent='The part table did not load. Reload the page.';return}
+  $('ver').innerHTML=V.map((v,i)=>`<button data-i="${i}">${esc(v.name)}</button>`).join('');$('ver').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!=st.v)open_(+b.dataset.i)});
+  $('foot').innerHTML=`<p>Weights are estimates from the model with its print settings, not weighed parts. Bought parts use their stated weights. Mass, CG and inertia come from the full model; the shapes drawn here are slightly simplified.</p><p>From the saved models: ${V.map(v=>`${esc(v.name)} (${esc(v.date)}, ${esc(v.saved)})`).join('; ')}.</p><p>x points right, y from nose to tail, z up. Zero is the model's own origin.</p>`;
+  open_(Math.max(0,V.findIndex(v=>v.key==st.key)))})();
+window.viewer={st,combine,get parts(){return P},get all(){return ALL},get versions(){return V},screen:id=>{const a=byId.get(id),o=M.get(id);const p=new T.Vector3(...a.c[st.p]).project(cam),b=gl.getBoundingClientRect();return[(p.x+1)/2*b.width+b.left,(1-p.y)/2*b.height+b.top]},three:()=>({M,R,cam,T}),hitAt:(x,y)=>hit({clientX:x,clientY:y})?.id};
+requestAnimationFrame(loop);
+}
+</script>
+</body></html>
