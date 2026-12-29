@@ -82,6 +82,7 @@ figcaption { font-size: 14px; color: var(--ink-2); }
 figcaption b { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; color: var(--ink); margin-right: 6px; }
 
 .hero-fig { margin-top: 8px; }
+a.zoom { display: block; cursor: zoom-in; }
 
 /* Title block */
 .titleblock {
@@ -322,6 +323,68 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
   </div>
 </section>
 
+<section aria-labelledby="next">
+  <div class="sec-head">
+    <span class="label">In progress · 2026-2027</span>
+    <h3 id="next">Next version: 6S folding-wing airframe</h3>
+  </div>
+  <p class="col">The next airframe grows to a 1.0 m span and a 6S battery, and its wings fold 120° between hover and cruise. The structure is fully 3D printed, with no carbon tubes. I set the requirements, layout, materials and print limits, and I print and test the joints. The CAD and simulations for this version are made with AI tools (Claude) under my direction. It has not flown: joint test prints are done or under way, and every flight and strength number below is an estimate from a computer model.</p>
+
+  <figure>
+    <a class="cad zoom" href="img/v3-cruise-hover.jpg"><img src="img/v3-cruise-hover.jpg" alt="CAD of the 6S folding-wing drone in cruise with wings out, and in hover with wings folded back and motors pointing up" loading="lazy" width="2000" height="720"></a>
+    <figcaption><b>FIG 12</b>Slider-crank version in cruise and hover. Colors show materials: ASA gray, PA6-CF blue, PETG-CF orange, TPU purple, bought parts green.</figcaption>
+  </figure>
+
+  <dl class="titleblock" aria-label="Design targets of the next version">
+    <div><dt>Take-off mass</dt><dd>≈ 1.9 kg</dd></div>
+    <div><dt>Span</dt><dd>1.0 m</dd></div>
+    <div><dt>Wing fold</dt><dd>120° in 3 s</dd></div>
+    <div><dt>Battery</dt><dd>6S 2800 mAh</dd></div>
+    <div><dt>Flight time</dt><dd>≈ 22 min (est.)</dd></div>
+    <div><dt>Cruise speed</dt><dd>≈ 16 m/s (est.)</dd></div>
+    <div><dt>Thrust to weight</dt><dd>≈ 2.5 (est.)</dd></div>
+    <div><dt>Status</dt><dd>Joint tests</dd></div>
+  </dl>
+
+  <div class="sec-head"><span class="label">Simulation</span></div>
+  <div class="grid-2">
+    <figure>
+      <a class="cad zoom" href="img/v3-fold-torque.jpg"><img src="img/v3-fold-torque.jpg" alt="Charts of wing angle, airspeed and fold servo load during both transitions, for two fold drives" loading="lazy" width="1500" height="1260"></a>
+      <figcaption><b>FIG 13</b>Fold servo load through the transition, used to compare the slider crank with a direct crank.</figcaption>
+    </figure>
+    <figure>
+      <a class="cad zoom" href="img/v3-control-sim.jpg"><img src="img/v3-control-sim.jpg" alt="Charts of simulated flights in random wind, servo load, and what happens if the fold servos lose power" loading="lazy" width="1610" height="1242"></a>
+      <figcaption><b>FIG 14</b>Six-degree-of-freedom control simulation of the wing fold in random wind, and with the fold servos failing.</figcaption>
+    </figure>
+    <figure>
+      <a class="cad zoom" href="img/v3-joint-stress.jpg"><img src="img/v3-joint-stress.jpg" alt="Stress maps of the wing pivot ring and neck before and after the redraw" loading="lazy" width="1820" height="1008"></a>
+      <figcaption><b>FIG 15</b>Wing joint at a 5 g pull-up. Moving wall from the ring to the neck cut the peak from 30 to 24 MPa.</figcaption>
+    </figure>
+    <figure>
+      <a class="cad zoom" href="img/v3-frame-stress.jpg"><img src="img/v3-frame-stress.jpg" alt="Stress maps of the lower frames of both versions" loading="lazy" width="1560" height="900"></a>
+      <figcaption><b>FIG 16</b>Lower frame of both versions at 5 g, as a share of the strength of wet nylon.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <a class="cad zoom" href="img/v3-battery.jpg"><img src="img/v3-battery.jpg" alt="Scatter chart of flight time against take-off weight for 6S batteries on both versions" loading="lazy" width="1760" height="896"></a>
+    <figcaption><b>FIG 17</b>Battery study. The 2800 mAh pack was kept for its size, XT60 plug and lower hover load.</figcaption>
+  </figure>
+
+  <div class="sec-head"><span class="label">Test plan</span></div>
+  <p class="col">The fold joint failed repeatedly on earlier airframes, so it gets tested before the next airframe is built. A first print-in-place ball joint moved freely at both 0.15 mm and 0.20 mm gaps. Two printed test benches are designed to check the models: one twists fold joints until they break, the other measures motor thrust.</p>
+  <div class="grid-2">
+    <figure>
+      <a class="cad zoom" href="img/v3-torsion-rig.jpg"><img src="img/v3-torsion-rig.jpg" alt="Labeled drawing of the torsion test rig with lever, hanging scale, clamps and a test joint" loading="lazy" width="2000" height="1033"></a>
+      <figcaption><b>FIG 18</b>Torsion rig design for the fold joint: fillet radius, wall count and material are the test variables.</figcaption>
+    </figure>
+    <figure>
+      <a class="cad zoom" href="img/v3-thrust-stand.jpg"><img src="img/v3-thrust-stand.jpg" alt="Labeled drawing of the motor thrust stand with load cell, prop guard and clear sheet" loading="lazy" width="2000" height="1033"></a>
+      <figcaption><b>FIG 19</b>Thrust stand design with a 5 kg load cell and an Arduino logger.</figcaption>
+    </figure>
+  </div>
+  <p class="col"><a href="https://github.com/NathanielShi18/NathanielShiPortfolio/tree/main/vtol">Simulation data, scripts and printable test parts are on GitHub</a>.</p>
+</section>
+
 <hr class="divider">
 
 <!-- Project 2 -->
@@ -357,22 +420,22 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
     </div>
     <figure>
       <div class="photo"><img src="img/robot-photo.jpg" alt="Finished pneumatic robot with tire air tank on top, two printed decks with electronics and solenoid valve, and inline skate wheels" loading="lazy" width="900" height="1200" style="aspect-ratio: 3 / 4"></div>
-      <figcaption><b>FIG 12</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
+      <figcaption><b>FIG 20</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
     </figure>
   </div>
 
   <div class="grid-3 cad-row tall">
     <figure>
       <div class="cad"><img src="img/robot-cad-iso.jpg" alt="SolidWorks assembly of the robot, isometric view" loading="lazy" width="671" height="915"></div>
-      <figcaption><b>FIG 13</b>SolidWorks assembly, isometric view.</figcaption>
+      <figcaption><b>FIG 21</b>SolidWorks assembly, isometric view.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-side.jpg" alt="Side view showing the angled cylinder driving a rack into the drive gear" loading="lazy" width="627" height="854"></div>
-      <figcaption><b>FIG 14</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
+      <figcaption><b>FIG 22</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-bottom.jpg" alt="Underside view showing the bell-crank steering linkage and the geared drive axle" loading="lazy" width="768" height="739"></div>
-      <figcaption><b>FIG 15</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
+      <figcaption><b>FIG 23</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
     </figure>
   </div>
 
