@@ -148,6 +148,26 @@ ul.plain li::marker { color: var(--accent); }
 
 .divider { border: 0; border-top: 1px solid var(--rule); margin: 56px 0 0; }
 footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; color: var(--ink-2); font-size: 15px; }
+
+/* Engineering report plates (speed quadcopter) */
+.eng { --line: #1b2733; --bar: #1f3347; }
+.plate, .sheet-table { border: 1.5px solid var(--line); background: #fff; color: #161a1f; gap: 0; min-width: 0; align-self: start; }
+.plate-bar { display: flex; gap: 16px; background: var(--bar); color: #fff; font: 500 12px/1.4 var(--f-mono); letter-spacing: .04em; padding: 6px 12px; }
+.plate-bar span:first-child { color: #9fc3e6; white-space: nowrap; }
+.plate-bar span:nth-child(3) { margin-left: auto; white-space: nowrap; }
+.plate img { width: 100%; }
+.plate figcaption { border-top: 1px solid var(--line); padding: 7px 12px; color: #3c4650; }
+.plate figcaption b { color: #161a1f; }
+.sheet-table table { font-size: 14.5px; }
+.sheet-table th, .sheet-table td { border: 0; border-top: 1px solid #b9c2cb; border-right: 1px solid #b9c2cb; padding: 6px 12px; color: #161a1f; }
+.sheet-table th { background: #e6ebf0; color: #2b3947; }
+.sheet-table th:last-child, .sheet-table td:last-child { border-right: 0; }
+.sheet-table tr.sum td { border-top: 1.5px solid var(--line); font-weight: 600; }
+.sheet-table .scroll { overflow-x: auto; }
+.sheet-table .scroll table { min-width: 680px; }
+.sheet-table .note { border-top: 1px solid var(--line); padding: 7px 12px; font-size: 14px; color: #3c4650; }
+.files { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eng { --line: #55697c; } }
 </style>
 
 </head>
@@ -398,9 +418,120 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
 <hr class="divider">
 
 <!-- Project 2 -->
+<section class="eng" aria-labelledby="speed">
+  <div class="sec-head">
+    <span class="label">Project 02 · Personal · 2026 · In design</span>
+    <h2 id="speed">Speed Quadcopter, 700 km/h Target</h2>
+  </div>
+  <p class="lead col">A concept for a record-class quadcopter with a target speed of 700 km/h. Work so far covers the outer shape, sized around the motors, batteries and speed controllers, and its drag in CFD. It has not been built or flown.</p>
+
+  <figure class="plate">
+    <div class="plate-bar"><span>DWG-01</span><span>General arrangement, outer surface</span><span>REV 20</span></div>
+    <a href="fastest-drone/drawing/speed-quad-r20.pdf"><img src="img/speed-drawing.png" alt="Dimensioned drawing of the speed quadcopter: 490 mm long teardrop body, 98 mm diameter, four arms swept 15 degrees forward carrying 155 mm motor pods on 249.4 mm motor axes" loading="lazy" width="2572" height="1818"></a>
+    <figcaption><b>FIG 21</b>General arrangement drawing. Select it for the full-size PDF.</figcaption>
+  </figure>
+
+  <figure class="plate">
+    <div class="plate-bar"><span>CFD-01</span><span>Surface pressure coefficient</span><span>M 0.571</span></div>
+    <img src="img/speed-cp.png" alt="Surface pressure coefficient contour on the whole drone at 700 km/h, highest at the nose, pod noses and arm leading edges" loading="lazy" width="2000" height="1150">
+    <figcaption><b>FIG 22</b>Surface pressure at 700 km/h. Red is where the air is brought to rest; blue is where it speeds up over the body and pods.</figcaption>
+  </figure>
+
+  <div class="grid-2">
+    <figure class="plate">
+      <div class="plate-bar"><span>CFD-02</span><span>Mach number, arm plane</span></div>
+      <img src="img/speed-mach.png" alt="Mach number contour on a plane cut through two arms and pods" loading="lazy" width="2000" height="1250">
+      <figcaption><b>FIG 23</b>Mach number on a plane through two arms. Free stream is 0.571; the highest value anywhere in the flow is 0.77.</figcaption>
+    </figure>
+    <figure class="plate">
+      <div class="plate-bar"><span>CFD-03</span><span>Volume mesh, arm plane</span></div>
+      <img src="img/speed-mesh.png" alt="Cut through the volume mesh showing refinement around the body, arms and pods" loading="lazy" width="2000" height="1250">
+      <figcaption><b>FIG 24</b>Mesh on the same plane, refined toward the surface.</figcaption>
+    </figure>
+  </div>
+
+  <div class="split">
+    <div class="sheet-table">
+      <div class="plate-bar"><span>TBL-01</span><span>Case setup</span></div>
+      <table>
+        <tbody>
+          <tr><td>Solver</td><td>OpenFOAM 1912, rhoSimpleFoam, steady</td></tr>
+          <tr><td>Turbulence</td><td>k-omega SST, wall functions, fully turbulent</td></tr>
+          <tr><td>Domain</td><td>Quarter model, two symmetry planes</td></tr>
+          <tr><td>Mesh</td><td>446 000 cells, snappyHexMesh</td></tr>
+          <tr><td>Speed</td><td>194.4 m/s, Mach 0.571</td></tr>
+          <tr><td>Air</td><td>Sea level, 15 °C, 101 325 Pa</td></tr>
+          <tr><td>Incidence</td><td>0°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sheet-table">
+      <div class="plate-bar"><span>TBL-02</span><span>Drag area by part, cm²</span></div>
+      <table>
+        <thead><tr><th>Part</th><th>Pressure</th><th>Friction</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>Body</td><td class="num">2.62</td><td class="num">3.23</td><td class="num">5.85</td></tr>
+          <tr><td>Pods (4)</td><td class="num">−0.55</td><td class="num">2.28</td><td class="num">1.73</td></tr>
+          <tr><td>Arms and fillets (4)</td><td class="num">1.32</td><td class="num">1.54</td><td class="num">2.86</td></tr>
+          <tr class="sum"><td>Total</td><td class="num">3.39</td><td class="num">7.04</td><td class="num">10.43</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <figure class="plate">
+    <div class="plate-bar"><span>CFD-04</span><span>Convergence history</span></div>
+    <img src="img/speed-conv.png" alt="Residuals falling and drag area levelling off over 600 iterations" loading="lazy" width="2000" height="760">
+    <figcaption><b>FIG 25</b>Solver residuals and drag area over 600 iterations.</figcaption>
+  </figure>
+
+  <div class="sheet-table">
+    <div class="plate-bar"><span>TBL-03</span><span>Design studies, whole-drone drag area at 700 km/h</span></div>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Study</th><th>Compared</th><th>Drag area, cm²</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>Motor pod tail</td><td>Stepped / teardrop, on an earlier tube body</td><td class="num">14.14 / 9.41</td><td>33% less drag. Teardrop pods kept.</td></tr>
+        <tr><td>Arm root fillet</td><td>1 / 4 / 7 mm radius</td><td class="num">9.91 / 9.95 / 10.02</td><td>Size hardly matters below 4 mm. 2 mm used.</td></tr>
+        <tr><td>Body width</td><td>98 mm / 89 mm with a straight middle</td><td class="num">10.76 / 10.79</td><td>A narrower body needs a straight middle to clear the batteries, which cancels the gain. 98 mm kept.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Each row used its own mesh and solver setup, so compare numbers only within a row. Differences under 5% are treated as ties.</p>
+  </div>
+
+  <div class="split">
+    <div style="display:grid; gap:10px; min-width:0">
+      <span class="label">Checks</span>
+      <ul class="plain">
+        <li>The incompressible version of the whole-drone setup came within 1.2% of the measured tow-tank drag of the DARPA SUBOFF hull.</li>
+        <li>Wall forces matched a momentum balance around the domain to 0.03% on an earlier shape.</li>
+        <li>With no tail fins, the center of pressure sits 25 to 29 mm behind the estimated center of gravity, so the shape should be stable.</li>
+      </ul>
+    </div>
+    <div style="display:grid; gap:10px; min-width:0">
+      <span class="label">Not covered yet</span>
+      <ul class="plain">
+        <li>Spinning props, cooling air, surface roughness and panel gaps. Real drag will be higher.</li>
+        <li>Structural analysis, a bench test of the motors, and flight data.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="files"><span class="label">Files</span>
+    <a href="https://github.com/NathanielShi18/NathanielShiPortfolio/blob/main/fastest-drone/model/speed-quad-r20-preview.stl">3D model viewer</a>
+    <a href="fastest-drone/model/speed-quad-r20.step" download>STEP model (10 MB)</a>
+    <a href="fastest-drone/drawing/speed-quad-r20.pdf">Drawing PDF</a>
+    <a href="https://github.com/NathanielShi18/NathanielShiPortfolio/tree/main/fastest-drone">Simulation files and results</a>
+  </p>
+</section>
+
+<hr class="divider">
+
+<!-- Project 3 -->
 <section aria-labelledby="robot">
   <div class="sec-head">
-    <span class="label">Project 02 · Mechanical Systems Lab (MAE 106) · 2026</span>
+    <span class="label">Project 03 · Mechanical Systems Lab (MAE 106) · 2026</span>
     <h2 id="robot">Pneumatic Steering Robot</h2>
   </div>
   <p class="lead col">An autonomous pneumatic robot built to run a 15-yard course on a single air charge, steering itself by magnetometer heading. I was mechanical lead on a three-person team and led the robot's design, 3D printing and assembly. The robot won the wildcard round and qualified for the final. Course grade A+.</p>
@@ -430,22 +561,22 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
     </div>
     <figure>
       <div class="photo"><img src="img/robot-photo.jpg" alt="Finished pneumatic robot with tire air tank on top, two printed decks with electronics and solenoid valve, and inline skate wheels" loading="lazy" width="900" height="1200" style="aspect-ratio: 3 / 4"></div>
-      <figcaption><b>FIG 21</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
+      <figcaption><b>FIG 26</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
     </figure>
   </div>
 
   <div class="grid-3 cad-row tall">
     <figure>
       <div class="cad"><img src="img/robot-cad-iso.jpg" alt="SolidWorks assembly of the robot, isometric view" loading="lazy" width="671" height="915"></div>
-      <figcaption><b>FIG 22</b>SolidWorks assembly, isometric view.</figcaption>
+      <figcaption><b>FIG 27</b>SolidWorks assembly, isometric view.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-side.jpg" alt="Side view showing the angled cylinder driving a rack into the drive gear" loading="lazy" width="627" height="854"></div>
-      <figcaption><b>FIG 23</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
+      <figcaption><b>FIG 28</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-bottom.jpg" alt="Underside view showing the bell-crank steering linkage and the geared drive axle" loading="lazy" width="768" height="739"></div>
-      <figcaption><b>FIG 24</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
+      <figcaption><b>FIG 29</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
     </figure>
   </div>
 
