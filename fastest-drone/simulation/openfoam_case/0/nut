@@ -1,0 +1,2 @@
+FoamFile{version 2.0;format ascii;class volScalarField;object nut;}
+dimensions [0 2 -1 0 0 0 0];internalField uniform 2.92e-05;boundaryField{inlet{type calculated;value uniform 0;}outlet{type calculated;value uniform 0;}side{type calculated;value uniform 0;}"(d_body|d_pod|d_arm)"{type nutUSpaldingWallFunction;value uniform 0;}symY{type symmetryPlane;}symZ{type symmetryPlane;}}
