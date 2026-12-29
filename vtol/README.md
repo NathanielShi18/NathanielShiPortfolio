@@ -2,7 +2,7 @@
 
 A 1.0 m, fully 3D printed drone that hovers as a quadcopter and unfolds its wings 120 degrees to cruise as a plane. Work in progress.
 
-![Cruise and hover](../img/v3-cruise-hover.jpg)
+![General arrangement](drawings/VTL-6S-001-general-arrangement.jpg)
 
 **Status:** not built or flown yet. Joint test prints are under way. All flight and strength numbers are estimates from computer models. The CAD and simulations were made with AI tools (Claude) from my requirements, design decisions and print tests.
 
@@ -11,8 +11,25 @@ A 1.0 m, fully 3D printed drone that hovers as a quadcopter and unfolds its wing
 | Take-off mass, 6S 2800 mAh | 1.93 kg | 1.88 kg |
 | Flight time (1.5 min hover, rest cruise, 80 % used) | 22 min | 24 min |
 | Holds the wings folded with power off | yes | no |
+| Drive limit, landing on one rear tip | about 5 g | about 3.5 g |
 
-![Both fold drives](figures/slider-vs-direct.jpg)
+## Drawings and analysis sheets
+
+[Full set as PDF](drawings/drawing-set.pdf)
+
+| Sheet | Content |
+|---|---|
+| [VTL-6S-001](drawings/VTL-6S-001-general-arrangement.jpg) | General arrangement |
+| [VTL-6S-002](drawings/VTL-6S-002-fold-drive-comparison.jpg) | Slider crank against direct crank |
+| [VTL-6S-003](drawings/VTL-6S-003-mass-properties.jpg) | Mass properties, both versions |
+| [VTL-6S-101](drawings/VTL-6S-101-fea-wing-fold-joint.jpg) | FEA, wing fold joint |
+| [VTL-6S-102](drawings/VTL-6S-102-fea-lower-frame.jpg) | FEA, lower frame |
+| [VTL-6S-201](drawings/VTL-6S-201-aerodynamics.jpg) | Vortex lattice aerodynamics in cruise |
+| [VTL-6S-301](drawings/VTL-6S-301-flight-simulation.jpg) | Transition, control in wind, battery study |
+| [BENCH-001](drawings/BENCH-001-torsion-rig.jpg) | Torsion test rig |
+| [BENCH-002](drawings/BENCH-002-thrust-stand.jpg) | Motor thrust stand |
+
+[Interactive mass properties viewer](https://nathanielshi18.github.io/NathanielShiPortfolio/vtol/mass-properties/): click any part to see its mass, center of gravity and inertia.
 
 ## Simulation
 
@@ -22,9 +39,6 @@ A 1.0 m, fully 3D printed drone that hovers as a quadcopter and unfolds its wing
 | `simulation/propeller_comparison.csv` | Its results |
 | `simulation/battery_tradeoff.csv` | Flight time and range for 14 battery packs on both versions |
 | `simulation/motor_mixer_table.csv` | Motor mixing against wing angle, from the control simulation |
-| `figures/` | Control authority, transition, stall and stress plots |
-
-Figures named `early-version` are from an earlier, lighter 0.9 m shape.
 
 ## Joint tests
 
