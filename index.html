@@ -5,38 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathaniel Shi Engineering Portfolio</title>
 <meta name="description" content="Mechanical design portfolio of Nathaniel Shi, mechanical engineering student at UC Irvine.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: single reading column on a drawing-sheet ground; CAD views run wide, data set as drawing title blocks. */
 :root {
-  --paper: #f4f5f6;
+  --paper: #ffffff;
   --sheet: #ffffff;
   --ink: #161a1f;
   --ink-2: #4a525c;
   --rule: #d3d8de;
-  --accent: #b8501f;
+  --accent: #0b3d6e;
   --cad-ground: #eef0f4;
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --f-display: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --f-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --f-mono: Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121519; --sheet: #1a1e23; --ink: #e8ebee; --ink-2: #a3acb6;
-    --rule: #2f363e; --accent: #e07a45; --cad-ground: #e9ecf1; color-scheme: dark;
+    --rule: #2f363e; --accent: #8ab4e0; --cad-ground: #e9ecf1; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121519; --sheet: #1a1e23; --ink: #e8ebee; --ink-2: #a3acb6;
-  --rule: #2f363e; --accent: #e07a45; --cad-ground: #e9ecf1; color-scheme: dark;
+  --rule: #2f363e; --accent: #8ab4e0; --cad-ground: #e9ecf1; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 body {
   background: var(--paper); color: var(--ink);
-  font-family: var(--f-body); font-size: 17px; line-height: 1.6;
+  font-family: var(--f-body); font-size: 16px; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0 48px;
@@ -63,7 +60,7 @@ p { margin: 0; }
 .contact .email { font-family: var(--f-mono); font-size: 14px; user-select: all; }
 .copy {
   font: 500 12px var(--f-mono); letter-spacing: .06em; text-transform: uppercase;
-  background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer; border-radius: 3px;
+  background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer; border-radius: 0;
 }
 .copy:hover { border-color: var(--ink-2); }
 
@@ -82,6 +79,7 @@ figcaption { font-size: 14px; color: var(--ink-2); }
 figcaption b { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; color: var(--ink); margin-right: 6px; }
 
 .hero-fig { margin-top: 8px; }
+a.sheet { display: block; cursor: zoom-in; border: 1px solid var(--rule); background: #fff; }
 
 /* Title block */
 .titleblock {
@@ -154,7 +152,7 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
 /* Engineering report plates (speed quadcopter) */
 .eng { --line: #1b2733; --bar: #1f3347; }
 .plate, .sheet-table { border: 1.5px solid var(--line); background: #fff; color: #161a1f; gap: 0; min-width: 0; align-self: start; }
-.plate-bar { display: flex; gap: 16px; background: var(--bar); color: #fff; font: 500 12px/1.4 var(--f-mono); letter-spacing: .04em; padding: 6px 12px; }
+.plate-bar { display: flex; flex-wrap: wrap; gap: 2px 16px; background: var(--bar); color: #fff; font: 500 12px/1.4 var(--f-mono); letter-spacing: .04em; padding: 6px 12px; }
 .plate-bar span:first-child { color: #9fc3e6; white-space: nowrap; }
 .plate-bar span:nth-child(3) { margin-left: auto; white-space: nowrap; }
 .plate img { width: 100%; }
@@ -165,6 +163,7 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
 .sheet-table th { background: #e6ebf0; color: #2b3947; }
 .sheet-table th:last-child, .sheet-table td:last-child { border-right: 0; }
 .sheet-table tr.sum td { border-top: 1.5px solid var(--line); font-weight: 600; }
+.sheet-table { overflow-x: auto; }
 .sheet-table .scroll { overflow-x: auto; }
 .sheet-table .scroll table { min-width: 680px; }
 .sheet-table .note { border-top: 1px solid var(--line); padding: 7px 12px; font-size: 14px; color: #3c4650; }
@@ -342,6 +341,81 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
   </div>
 </section>
 
+<section aria-labelledby="next">
+  <div class="sec-head">
+    <span class="label">In progress · 2026-2027</span>
+    <h3 id="next">Next version: 6S folding-wing airframe</h3>
+  </div>
+  <p class="col">The next airframe grows to a 1.0 m span and a 6S battery, and its wings fold 120° between hover and cruise. The structure is fully 3D printed, with no carbon tubes. I set the requirements, layout, materials and print limits, and I print and test the joints. The CAD and simulations for this version are made with AI tools (Claude) under my direction. It has not been built or flown yet, so every flight and strength number below is an estimate from a computer model.</p>
+  <p class="col">Click a sheet to open it full size, or <a href="vtol/drawings/drawing-set.pdf">open the full drawing set (PDF)</a>.</p>
+
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-001-general-arrangement.jpg"><img src="vtol/drawings/VTL-6S-001-general-arrangement.jpg" alt="Drawing sheet with top, front and side views, two isometric views and a table of characteristics" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 12</b>General arrangement in cruise, with the folded hover position.</figcaption>
+  </figure>
+
+  <div class="sec-head"><h3>Fold drive: slider crank or direct crank</h3></div>
+  <p class="col">Two complete versions were drawn to compare how the servos move the wings. The slider crank is preferred for the first build, because it holds the folded wings by geometry and its drive has more margin in a hard landing.</p>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-002-fold-drive-comparison.jpg"><img src="vtol/drawings/VTL-6S-002-fold-drive-comparison.jpg" alt="Drawing sheet with both fold drives in cruise and hover, a table of numbers and real-use pros and cons" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 13</b>Both fold drives in cruise and hover, with numbers and real-use pros and cons.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>In real use</th><th>Slider crank</th><th>Direct crank</th></tr></thead>
+      <tbody>
+        <tr><td>Take-off mass</td><td>1.91 kg</td><td>1.86 kg</td></tr>
+        <tr><td>Standing folded, power off</td><td>Holds</td><td>Not locked</td></tr>
+        <tr><td>Drive limit, landing on one rear tip</td><td>About 5 g</td><td>About 3.5 g</td></tr>
+        <tr><td>Peak servo load in transition</td><td>4.6 kg cm</td><td>3.3 kg cm</td></tr>
+        <tr><td>Upkeep</td><td>Rails and rollers must stay straight, clean and greased</td><td>Fewer moving parts, but two cranks to keep in step</td></tr>
+        <tr><td>Flight time, 6S 2800 mAh</td><td>22 min</td><td>24 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-head"><h3>Mass and balance</h3></div>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-003-mass-properties.jpg"><img src="vtol/drawings/VTL-6S-003-mass-properties.jpg" alt="Drawing sheet with center of gravity marked on cruise and hover side views, mass by group and moments of inertia" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 14</b>Mass by group, center of gravity and moments of inertia. Static margin is 13 % of the mean chord.</figcaption>
+  </figure>
+  <p class="col"><a href="vtol/mass-properties/">Open the interactive 3D mass properties viewer</a> to click any part and see its mass, center of gravity and inertia.</p>
+
+  <div class="sec-head"><h3>Structural analysis</h3></div>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-101-fea-wing-fold-joint.jpg"><img src="vtol/drawings/VTL-6S-101-fea-wing-fold-joint.jpg" alt="Finite element stress plot of the wing fold joint with a before and after comparison" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 15</b>Fold joint at a 5 g pull-up. A deeper neck and a larger groove fillet cut the peak at the groove from 41 to 26 MPa.</figcaption>
+  </figure>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-102-fea-lower-frame.jpg"><img src="vtol/drawings/VTL-6S-102-fea-lower-frame.jpg" alt="Finite element stress plot of the lower frame from below and above" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 16</b>Lower frame at a 5 g pull-up, wet PA6-CF.</figcaption>
+  </figure>
+
+  <div class="sec-head"><h3>Aerodynamics and flight simulation</h3></div>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-201-aerodynamics.jpg"><img src="vtol/drawings/VTL-6S-201-aerodynamics.jpg" alt="Pressure difference contour on the wing and tail with streamlines, span load, power and lift to drag plots" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 17</b>Vortex lattice model of the wing and tail in cruise, with span load, power and lift to drag.</figcaption>
+  </figure>
+  <figure>
+    <a class="sheet" href="vtol/drawings/VTL-6S-301-flight-simulation.jpg"><img src="vtol/drawings/VTL-6S-301-flight-simulation.jpg" alt="Six plots of the hover to cruise transition, control in random wind, servo load and flight time" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 18</b>Transition, control in random wind, fold servo load and battery study.</figcaption>
+  </figure>
+
+  <div class="sec-head"><h3>Test benches</h3></div>
+  <p class="col">The fold joint failed repeatedly on earlier airframes, so it gets tested before the next airframe is built. A first print-in-place ball joint moved freely at both 0.15 mm and 0.20 mm gaps. These two benches are designed to check the models: one twists fold joints until they break, the other measures motor thrust.</p>
+  <div class="grid-2">
+  <figure>
+    <a class="sheet" href="vtol/drawings/BENCH-001-torsion-rig.jpg"><img src="vtol/drawings/BENCH-001-torsion-rig.jpg" alt="Drawing sheet of the torsion test rig with parts list" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 19</b>Torsion rig for the fold joint, up to about 20 N·m.</figcaption>
+  </figure>
+  <figure>
+    <a class="sheet" href="vtol/drawings/BENCH-002-thrust-stand.jpg"><img src="vtol/drawings/BENCH-002-thrust-stand.jpg" alt="Drawing sheet of the motor thrust stand with parts list" loading="lazy" width="2400" height="1553"></a>
+    <figcaption><b>FIG 20</b>Motor thrust stand with a 5 kg load cell.</figcaption>
+  </figure>
+  </div>
+  <p class="col"><a href="https://github.com/NathanielShi18/NathanielShiPortfolio/tree/main/vtol">Simulation data, scripts and printable test parts are on GitHub</a>.</p>
+</section>
+
 <hr class="divider">
 
 <!-- Project 2 -->
@@ -355,25 +429,25 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
   <figure class="plate">
     <div class="plate-bar"><span>DWG-01</span><span>General arrangement, outer surface</span><span>REV 20</span></div>
     <a href="fastest-drone/drawing/speed-quad-r20.pdf"><img src="img/speed-drawing.png" alt="Dimensioned drawing of the speed quadcopter: 490 mm long teardrop body, 98 mm diameter, four arms swept 15 degrees forward carrying 155 mm motor pods on 249.4 mm motor axes" loading="lazy" width="2572" height="1818"></a>
-    <figcaption><b>FIG 12</b>General arrangement drawing. Select it for the full-size PDF.</figcaption>
+    <figcaption><b>FIG 21</b>General arrangement drawing. Select it for the full-size PDF.</figcaption>
   </figure>
 
   <figure class="plate">
     <div class="plate-bar"><span>CFD-01</span><span>Surface pressure coefficient</span><span>M 0.571</span></div>
     <img src="img/speed-cp.png" alt="Surface pressure coefficient contour on the whole drone at 700 km/h, highest at the nose, pod noses and arm leading edges" loading="lazy" width="2000" height="1150">
-    <figcaption><b>FIG 13</b>Surface pressure at 700 km/h. Red is where the air is brought to rest; blue is where it speeds up over the body and pods.</figcaption>
+    <figcaption><b>FIG 22</b>Surface pressure at 700 km/h. Red is where the air is brought to rest; blue is where it speeds up over the body and pods.</figcaption>
   </figure>
 
   <div class="grid-2">
     <figure class="plate">
       <div class="plate-bar"><span>CFD-02</span><span>Mach number, arm plane</span></div>
       <img src="img/speed-mach.png" alt="Mach number contour on a plane cut through two arms and pods" loading="lazy" width="2000" height="1250">
-      <figcaption><b>FIG 14</b>Mach number on a plane through two arms. Free stream is 0.571; the highest value anywhere in the flow is 0.77.</figcaption>
+      <figcaption><b>FIG 23</b>Mach number on a plane through two arms. Free stream is 0.571; the highest value anywhere in the flow is 0.77.</figcaption>
     </figure>
     <figure class="plate">
       <div class="plate-bar"><span>CFD-03</span><span>Volume mesh, arm plane</span></div>
       <img src="img/speed-mesh.png" alt="Cut through the volume mesh showing refinement around the body, arms and pods" loading="lazy" width="2000" height="1250">
-      <figcaption><b>FIG 15</b>Mesh on the same plane, refined toward the surface.</figcaption>
+      <figcaption><b>FIG 24</b>Mesh on the same plane, refined toward the surface.</figcaption>
     </figure>
   </div>
 
@@ -409,7 +483,7 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
   <figure class="plate">
     <div class="plate-bar"><span>CFD-04</span><span>Convergence history</span></div>
     <img src="img/speed-conv.png" alt="Residuals falling and drag area levelling off over 600 iterations" loading="lazy" width="2000" height="760">
-    <figcaption><b>FIG 16</b>Solver residuals and drag area over 600 iterations.</figcaption>
+    <figcaption><b>FIG 25</b>Solver residuals and drag area over 600 iterations.</figcaption>
   </figure>
 
   <div class="sheet-table">
@@ -488,22 +562,22 @@ footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; just
     </div>
     <figure>
       <div class="photo"><img src="img/robot-photo.jpg" alt="Finished pneumatic robot with tire air tank on top, two printed decks with electronics and solenoid valve, and inline skate wheels" loading="lazy" width="900" height="1200" style="aspect-ratio: 3 / 4"></div>
-      <figcaption><b>FIG 17</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
+      <figcaption><b>FIG 26</b>Finished robot. The 13 in tire on top is the air tank.</figcaption>
     </figure>
   </div>
 
   <div class="grid-3 cad-row tall">
     <figure>
       <div class="cad"><img src="img/robot-cad-iso.jpg" alt="SolidWorks assembly of the robot, isometric view" loading="lazy" width="671" height="915"></div>
-      <figcaption><b>FIG 18</b>SolidWorks assembly, isometric view.</figcaption>
+      <figcaption><b>FIG 27</b>SolidWorks assembly, isometric view.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-side.jpg" alt="Side view showing the angled cylinder driving a rack into the drive gear" loading="lazy" width="627" height="854"></div>
-      <figcaption><b>FIG 19</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
+      <figcaption><b>FIG 28</b>Side view. The angled cylinder drives the rack into the axle gear.</figcaption>
     </figure>
     <figure>
       <div class="cad"><img src="img/robot-cad-bottom.jpg" alt="Underside view showing the bell-crank steering linkage and the geared drive axle" loading="lazy" width="768" height="739"></div>
-      <figcaption><b>FIG 20</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
+      <figcaption><b>FIG 29</b>Underside. Bell-crank steering (bottom) and geared drive axle (top).</figcaption>
     </figure>
   </div>
 
